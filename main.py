@@ -4204,9 +4204,9 @@ class RootScreen(ScreenManager):
 # ------------------------------------------------------------------
 # Logo perusahaan (pengganti logo TRB) diambil dari database: web_sistem.logo_company (MEDIUMBLOB).
 # Disimpan sebagai cache di %LOCALAPPDATA% supaya tetap tampil saat database tidak bisa diakses.
-# Kalau database & cache tidak ada, pakai logo bawaan assets/images/logo-trb.png.
+# Kalau database & cache tidak ada, pakai logo bawaan assets/images/logo-company-default.png.
 # ------------------------------------------------------------------
-LOGO_COMPANY_DEFAULT = 'assets/images/logo-trb.png'
+LOGO_COMPANY_DEFAULT = 'assets/images/logo-company-default.png'
 LOGO_COMPANY_CACHE_DIR = os.path.join(os.getenv('LOCALAPPDATA') or application_path, 'VIIMS-VisualInspection', 'logo')
 
 def _logo_image_ext(data):
