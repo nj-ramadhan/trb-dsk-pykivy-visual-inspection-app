@@ -133,6 +133,19 @@ RTSP_IP_PIT_CAM2 = config['setting']['RTSP_IP_PIT_CAM2']
 RTSP_IP_PIT_CAM3 = config['setting']['RTSP_IP_PIT_CAM3']
 RTSP_IP_PIT_CAM4 = config['setting']['RTSP_IP_PIT_CAM4']
 
+# Kamera pit memakai TP-Link VIGI C320i: rtsp://user:pass@ip:554/stream2 (sub-stream, ringan; stream1 = kualitas tinggi).
+# User/password/path bisa diatur di config.ini [setting]; kalau kosong pakai RTSP_USER/RTSP_PASS.
+RTSP_PIT_USER = config.get('setting', 'RTSP_PIT_USER', fallback='').strip() or RTSP_USER
+RTSP_PIT_PASS = config.get('setting', 'RTSP_PIT_PASS', fallback='').strip() or RTSP_PASS
+RTSP_PIT_PORT = config.get('setting', 'RTSP_PIT_PORT', fallback='').strip() or '554'
+RTSP_PIT_PATH = config.get('setting', 'RTSP_PIT_PATH', fallback='').strip() or '/stream2'
+
+def make_rtsp_url_pit(ip):
+    from urllib.parse import quote
+    # quote(): password yang mengandung karakter seperti @ : / tetap valid di URL
+    path = RTSP_PIT_PATH if RTSP_PIT_PATH.startswith('/') else '/' + RTSP_PIT_PATH
+    return f'rtsp://{quote(RTSP_PIT_USER, safe="")}:{quote(RTSP_PIT_PASS, safe="")}@{ip}:{RTSP_PIT_PORT}{path}'
+
 FTP_HOST = "76.13.16.159"
 FTP_USER = "root"
 FTP_PASS = "@PLandak2026"
@@ -410,10 +423,10 @@ class ScreenMain(MDScreen):
         rtsp_url_cam3 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_DISPLAY_CAM3}:554/Streaming/Channels/101'
         rtsp_url_cam4 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_DISPLAY_CAM4}:554/Streaming/Channels/101'
 
-        rtsp_url_pit1 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM1}:554/Streaming/Channels/101'
-        rtsp_url_pit2 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM2}:554/Streaming/Channels/101'
-        rtsp_url_pit3 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM3}:554/Streaming/Channels/101'
-        rtsp_url_pit4 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM4}:554/Streaming/Channels/101'
+        rtsp_url_pit1 = make_rtsp_url_pit(RTSP_IP_PIT_CAM1)
+        rtsp_url_pit2 = make_rtsp_url_pit(RTSP_IP_PIT_CAM2)
+        rtsp_url_pit3 = make_rtsp_url_pit(RTSP_IP_PIT_CAM3)
+        rtsp_url_pit4 = make_rtsp_url_pit(RTSP_IP_PIT_CAM4)
 
         Clock.schedule_once(self.delayed_init, 1)
     
@@ -941,7 +954,7 @@ class ScreenCalibration(MDScreen):
 
         try:
             RTSP_IP_PIT_CAM1 = self.ids.tx_set_camera_pit_front.text.strip()
-            rtsp_url_pit1 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM1}:554/Streaming/Channels/101'
+            rtsp_url_pit1 = make_rtsp_url_pit(RTSP_IP_PIT_CAM1)
 
         except Exception as e:
             toast_msg = f"error set_camera_pit_front"
@@ -953,7 +966,7 @@ class ScreenCalibration(MDScreen):
 
         try:
             RTSP_IP_PIT_CAM2 = self.ids.tx_set_camera_pit_left.text.strip()
-            rtsp_url_pit2 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM2}:554/Streaming/Channels/101'
+            rtsp_url_pit2 = make_rtsp_url_pit(RTSP_IP_PIT_CAM2)
 
         except Exception as e:
             toast_msg = f"error set_camera_pit_left"
@@ -965,7 +978,7 @@ class ScreenCalibration(MDScreen):
 
         try:
             RTSP_IP_PIT_CAM3 = self.ids.tx_set_camera_pit_right.text.strip()
-            rtsp_url_pit3 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM3}:554/Streaming/Channels/101'
+            rtsp_url_pit3 = make_rtsp_url_pit(RTSP_IP_PIT_CAM3)
 
         except Exception as e:
             toast_msg = f"error set_camera_pit_right"
@@ -977,7 +990,7 @@ class ScreenCalibration(MDScreen):
 
         try:
             RTSP_IP_PIT_CAM4 = self.ids.tx_set_camera_pit_back.text.strip()
-            rtsp_url_pit4 = f'rtsp://{RTSP_USER}:{RTSP_PASS}@{RTSP_IP_PIT_CAM4}:554/Streaming/Channels/101'
+            rtsp_url_pit4 = make_rtsp_url_pit(RTSP_IP_PIT_CAM4)
 
         except Exception as e:
             toast_msg = f"error set_camera_pit_back"
